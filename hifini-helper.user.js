@@ -2,7 +2,7 @@
 // @name         HiFiNi 音乐磁场助手（签到 / 快速回复 / 折叠歌词 / 自动填充提取码）
 // @name:en      HiFiNi Helper (check-in / quick reply / lyric fold / auto-fill share code)
 // @namespace    https://github.com/zhangzixin1221/hifini-helper
-// @version      1.1.1
+// @version      1.2.0
 // @description  自动签到（适配站点改版后的空 body 接口）、快速回复解锁隐藏内容、折叠超长歌词、提取码自动拼接与网盘页面自动填充。
 // @description:en  Auto check-in, quick reply to unlock hidden content, collapse long lyrics, and auto-fill netdisk share codes.
 // @author       zhangzixin1221
@@ -11,15 +11,18 @@
 // @supportURL   https://github.com/zhangzixin1221/hifini-helper/issues
 // @updateURL    https://raw.githubusercontent.com/zhangzixin1221/hifini-helper/main/hifini-helper.user.js
 // @downloadURL  https://raw.githubusercontent.com/zhangzixin1221/hifini-helper/main/hifini-helper.user.js
-// @icon         https://www.hifini.net/view/img/favicon.ico
+// @icon         https://hifini.com.cn/view/img/favicon.ico
 // @run-at       document-end
 // @noframes
 //
 // —— 论坛站点 ——
+// 主站：hifini.com.cn（2026-12 起）
+// @match        *://hifini.com.cn/*
+// @match        *://*.hifini.com.cn/*
+// 旧域名 / 镜像（保留兼容，站点若停用不影响脚本）
 // @match        *://hifini.net/*
 // @match        *://*.hifini.net/*
 // @match        *://*.hifini.com/*
-// @match        *://*.hifini.com.cn/*
 // @match        *://*.hifihi.com/*
 // @match        *://*.hifiki.com/*
 // @match        *://*.hifiti.com/*
@@ -308,6 +311,7 @@
      * 3. 站点判定
      * ====================================================================== */
 
+    // 论坛域名白名单：hifini.com.cn 为主站，其余为旧域名/镜像；纯域名判定，与页面模板无关
     const BBS_RE = /(^|\.)(hifini\.net|hifini\.com|hifini\.com\.cn|hifihi\.com|hifiki\.com|hifiti\.com|hifiti\.cc|hifini\.xyz|hifiii\.com)$/i;
     const isBbs = () => BBS_RE.test(location.hostname);
 

@@ -70,7 +70,7 @@ run(async () => {
 
 /* ================= 1. 帖子页：未解锁状态 ================= */
 let unlocked = false;
-const t = setup(threadHtml({ unlocked: false }), 'https://www.hifini.net/thread-220720.htm', {
+const t = setup(threadHtml({ unlocked: false }), 'https://hifini.com.cn/thread-220720.htm', {
     fetch: () => ({ text: threadHtml({ unlocked }) }),
 });
 await new Promise((r) => setTimeout(r, 1600));
@@ -125,7 +125,7 @@ const cardHtml = `<!doctype html><html><body>
       </div>
     </div>
   </div></div></body></html>`;
-const c = setup(cardHtml, 'https://www.hifini.net/thread-999.htm', { fetch: () => ({ text: cardHtml }) });
+const c = setup(cardHtml, 'https://hifini.com.cn/thread-999.htm', { fetch: () => ({ text: cardHtml }) });
 await new Promise((r) => setTimeout(r, 1200));
 const cl = Array.from(c.w.document.querySelectorAll('#hf-panel .hf-link a')).map((a) => a.getAttribute('href'));
 check('插件卡片结构解析成功', cl.length === 1, JSON.stringify(cl));
@@ -135,7 +135,7 @@ check('卡片名称作为标签', /百度网盘/.test(c.w.document.querySelector
 
 /* ================= 4. 签到：应发空 body POST ================= */
 const signFetches = [];
-const s = setup('<html><body><div class="container"></div></body></html>', 'https://www.hifini.net/index.htm', {
+const s = setup('<html><body><div class="container"></div></body></html>', 'https://hifini.com.cn/index.htm', {
     fetch: (u, init) => {
         if ((init.method || 'GET') === 'POST') {
             signFetches.push(init.body);
@@ -151,11 +151,11 @@ const post = s.fetches.find((f) => f.method === 'POST');
 check('POST 到 sg_sign.htm', !!post && /sg_sign\.htm/.test(post.url), post && post.url);
 check('POST body 为空（新版站点行为）', !!post && (post.body === '' || post.body === undefined), JSON.stringify(post && post.body));
 const today = (() => { const x = new Date(); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; })();
-check('今日签到已记录', s.gstore['sign_done_v1'] && s.gstore['sign_done_v1']['www.hifini.net'] === today,
+check('今日签到已记录', s.gstore['sign_done_v1'] && s.gstore['sign_done_v1']['hifini.com.cn'] === today,
     JSON.stringify(s.gstore['sign_done_v1']));
 
 /* ================= 5. 签到：已签到时不发 POST ================= */
-const s2 = setup('<html><body><div class="container"></div></body></html>', 'https://www.hifini.net/index.htm', {
+const s2 = setup('<html><body><div class="container"></div></body></html>', 'https://hifini.com.cn/index.htm', {
     fetch: (u, init) => ((init.method || 'GET') === 'POST'
         ? { text: JSON.stringify({ code: -1, message: '今天已经签过啦！' }) }
         : { text: signPage('已签', 8888) }),
@@ -167,7 +167,7 @@ check('已签到状态文案', /已签到/.test(s2.w.document.querySelector('#hf
     s2.w.document.querySelector('#hf-panel [data-role="sign"]').textContent);
 
 /* ================= 6. 签到：未登录 ================= */
-const s3 = setup('<html><body><div class="container"></div></body></html>', 'https://www.hifini.net/index.htm', {
+const s3 = setup('<html><body><div class="container"></div></body></html>', 'https://hifini.com.cn/index.htm', {
     fetch: () => ({ text: signPage('签到', 0) }),
 });
 await new Promise((r) => setTimeout(r, 1500));
@@ -200,7 +200,7 @@ check('无提取码时保持空白', n.w.document.querySelector('#pwd').value ==
 
 /* ================= 8. 回复失败：读取站点弹窗原因 ================= */
 const failState = { unlocked: false };
-const f = setup(threadHtml({ unlocked: false }), 'https://www.hifini.net/thread-333.htm', {
+const f = setup(threadHtml({ unlocked: false }), 'https://hifini.com.cn/thread-333.htm', {
     gmValues: { config_v1: { replyWaitAttempts: 2, replyWaitInterval: 60 } },
     fetch: () => ({ text: threadHtml({ unlocked: failState.unlocked }) }),
 });
@@ -221,7 +221,7 @@ check('回复失败时给出弹窗原因', /回复内容太短/.test(fstatus), f
 
 /* ================= 9. 手动回帖后「刷新下载信息」 ================= */
 const manState = { unlocked: false };
-const mn = setup(threadHtml({ unlocked: false }), 'https://www.hifini.net/thread-444.htm', {
+const mn = setup(threadHtml({ unlocked: false }), 'https://hifini.com.cn/thread-444.htm', {
     fetch: () => ({ text: threadHtml({ unlocked: manState.unlocked }) }),
 });
 await new Promise((r) => setTimeout(r, 1400));
@@ -236,7 +236,7 @@ check('刷新后带提取码', (mlinks[0] || '').includes('pwd=abcd'), mlinks[0]
 
 /* ================= 10. 折叠不得隐藏下载链接 ================= */
 const uHtml = threadHtml({ unlocked: true });
-const u = setup(uHtml, 'https://www.hifini.net/thread-555.htm', { fetch: () => ({ text: uHtml }) });
+const u = setup(uHtml, 'https://hifini.com.cn/thread-555.htm', { fetch: () => ({ text: uHtml }) });
 await new Promise((r) => setTimeout(r, 1200));
 const ud = u.w.document;
 const uLyricP = ud.querySelector('.message p');
@@ -257,7 +257,7 @@ const sameHtml = `<!doctype html><html><body>
       <p>${LYRIC}<br />下载链接：<a href="https://pan.baidu.com/s/1SamePlIe">点击下载</a><br />提取码：abcd</p>
     </div>
   </div></div></body></html>`;
-const same = setup(sameHtml, 'https://www.hifini.net/thread-556.htm', { fetch: () => ({ text: sameHtml }) });
+const same = setup(sameHtml, 'https://hifini.com.cn/thread-556.htm', { fetch: () => ({ text: sameHtml }) });
 await new Promise((r) => setTimeout(r, 1200));
 check('歌词与链接同段：不折叠', same.w.document.querySelectorAll('.hf-fold-btn').length === 0,
     String(same.w.document.querySelectorAll('.hf-fold-btn').length));
@@ -270,7 +270,7 @@ const codeOnlyHtml = `<!doctype html><html><body>
       <p>${LYRIC}<br />提取码：zzzz<br />访问码：zzzz</p>
     </div>
   </div></div></body></html>`;
-const co = setup(codeOnlyHtml, 'https://www.hifini.net/thread-557.htm', { fetch: () => ({ text: codeOnlyHtml }) });
+const co = setup(codeOnlyHtml, 'https://hifini.com.cn/thread-557.htm', { fetch: () => ({ text: codeOnlyHtml }) });
 await new Promise((r) => setTimeout(r, 1200));
 check('含提取码文字的段落不折叠', co.w.document.querySelectorAll('.hf-fold-btn').length === 0,
     String(co.w.document.querySelectorAll('.hf-fold-btn').length));
@@ -285,7 +285,7 @@ const manyP = `<!doctype html><html><body>
       <h5>提取码：</h5><p>7h2k</p>
     </div>
   </div></div></body></html>`;
-const mp = setup(manyP, 'https://www.hifini.net/thread-558.htm', { fetch: () => ({ text: manyP }) });
+const mp = setup(manyP, 'https://hifini.com.cn/thread-558.htm', { fetch: () => ({ text: manyP }) });
 await new Promise((r) => setTimeout(r, 1200));
 const mpd = mp.w.document;
 check('多段歌词：出现折叠按钮', mpd.querySelectorAll('.hf-fold-btn').length === 1,
@@ -298,4 +298,15 @@ check('多段歌词：折叠容器内只有歌词', (() => {
     return !!box && box.querySelectorAll('a[href]').length === 0 && !/提取码|下载链接/.test(box.textContent || '');
 })(), mpd.querySelector('.hf-collapsed') && mpd.querySelector('.hf-collapsed').textContent.slice(0, 60));
 check('多段歌词：提取码仍可见', mpd.body.textContent.includes('7h2k'));
+
+/* ================= 9. 域名覆盖：主站裸域 / www 子域 / 旧域名都应生效 ================= */
+for (const [label, url] of [
+    ['主站裸域 hifini.com.cn', 'https://hifini.com.cn/thread-777.htm'],
+    ['主站 www 子域', 'https://www.hifini.com.cn/thread-778.htm'],
+    ['旧域名 hifini.net', 'https://www.hifini.net/thread-779.htm'],
+]) {
+    const d = setup(threadHtml({ unlocked: false }), url, { fetch: () => ({ text: threadHtml({ unlocked: true }) }) });
+    await new Promise((r) => setTimeout(r, 400));
+    check(`域名覆盖：${label} 注入面板`, !!d.w.document.querySelector('#hf-panel'), url);
+}
 });

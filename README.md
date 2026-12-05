@@ -2,9 +2,9 @@
 
 [![test](https://github.com/zhangzixin1221/hifini-helper/actions/workflows/test.yml/badge.svg)](https://github.com/zhangzixin1221/hifini-helper/actions/workflows/test.yml)
 [![license](https://img.shields.io/badge/license-MIT-blue.svg)](LICENSE)
-[![version](https://img.shields.io/badge/version-1.1.1-green.svg)](CHANGELOG.md)
+[![version](https://img.shields.io/badge/version-1.2.0-green.svg)](CHANGELOG.md)
 
-一个 Tampermonkey / Violentmonkey 用户脚本，给 [HiFiNi 音乐磁场](https://www.hifini.net/)（及同源镜像）加上四件省事的小功能：
+一个 Tampermonkey / Violentmonkey 用户脚本，给 [HiFiNi 音乐磁场](https://hifini.com.cn/)（及同源镜像）加上四件省事的小功能：
 
 1. **自动签到** —— 进站自动完成，每个域名每天只跑一次；
 2. **快速回复解锁** —— 一键回复「回复可见」的帖子并自动拿到下载链接；
@@ -12,6 +12,8 @@
 4. **提取码自动填充** —— 帖内提取码自动拼到链接上，打开网盘页面后自动填入。
 
 > 脚本按 **2026-09** 抓取到的真实站点结构适配（Xiuno BBS + `xn_musicparse` / `sg_sign_vip` 插件），站点结构见下文的「工作原理」。
+>
+> **主站已变更为 `https://hifini.com.cn/`**（`index.htm` 为入口页）。从 1.2.0 起，`hifini.com.cn` 与 `www.hifini.com.cn` 都被写进 `@match`；旧域名（`hifini.net` 等）继续保留匹配，脚本逻辑不区分域名，原有行为不变。若你在新站发现某个功能不对，多半是该站页面模板与旧站不同 —— 带上控制台里 `[HIFINI助手]` 开头的日志提 issue。
 
 ---
 
@@ -50,7 +52,7 @@
 2. 清空编辑器，粘贴 `hifini-helper.user.js` 的全部内容；
 3. `Ctrl + S` 保存。
 
-装好后打开 `https://www.hifini.net/index.htm`，右下角出现「HiFiNi 助手」面板即生效（左上角显示版本号）。
+装好后打开 `https://hifini.com.cn/index.htm`，右下角出现「HiFiNi 助手」面板即生效（左上角显示版本号）。
 
 ---
 
@@ -137,7 +139,7 @@
 
 | 类型 | 站点 |
 | --- | --- |
-| 论坛 | `hifini.net`、`hifini.com`、`hifini.com.cn`、`hifihi.com`、`hifiki.com`、`hifiti.com`、`hifiti.cc`、`hifini.xyz`、`hifiii.com` |
+| 论坛 | **`hifini.com.cn`（主站）**、`hifini.net`、`hifini.com`、`hifihi.com`、`hifiki.com`、`hifiti.com`、`hifiti.cc`、`hifini.xyz`、`hifiii.com` |
 | 网盘 | `pan.baidu.com`、`pan.quark.cn`、蓝奏（`lanz*.com/net`、`lanzn.com`）、`pan.xunlei.com`、`aliyundrive.com` / `alipan.com`、`123pan.com`、`115.com`、`ctfile.com`、`cloud.189.cn`、`cloud.139.com` |
 
 网盘侧的填充方式：百度优先用 URL 的 `?pwd=` 直接带出（必要时填 `#accessCode`）；夸克等待 `#ice-container` 渲染后填「请输入提取码」再点确定；蓝奏填 `#pwd` 并点 `.passwddiv-btn` / `.btnpwd` / `#sub`；其余走通用输入框识别，找不到提交按钮时补发回车事件（适配 React 类页面）。

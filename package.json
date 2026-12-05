@@ -1,8 +1,8 @@
 {
   "name": "hifini-helper",
-  "version": "1.1.1",
+  "version": "1.2.0",
   "private": true,
-  "description": "HiFiNi 音乐磁场 用户脚本：自动签到、快速回复解锁隐藏内容、折叠超长歌词、网盘提取码自动填充。",
+  "description": "HiFiNi 音乐磁场（hifini.com.cn）用户脚本：自动签到、快速回复解锁隐藏内容、折叠超长歌词、网盘提取码自动填充。",
   "license": "MIT",
   "scripts": {
     "test": "node test/user-script.test.js && node test/legacy-structure.test.js"

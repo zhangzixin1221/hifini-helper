@@ -2,6 +2,19 @@
 
 版本号与用户脚本头部的 `@version`、`package.json` 的 `version` 保持一致。
 
+## [1.2.0] - 2026-12-05
+
+### 变更
+
+- **主站域名切换为 `hifini.com.cn`**：脚本头部 `@match` 显式补上裸域 `*://hifini.com.cn/*`（原先只有 `*.hifini.com.cn`），并把新站排到列表最前、注明主站；`@icon` 改为新站 favicon。
+- 旧域名（`hifini.net` / `hifini.com` / `hifihi.com` 等）的 `@match` 与域名白名单 `BBS_RE` 全部保留，旧站与镜像站行为不变。
+- README：入口链接、安装后验证地址、支持站点表改为以 `hifini.com.cn` 为主站。
+- 测试 fixture 的页面地址改用 `https://hifini.com.cn/...`，并新增一条域名覆盖用例（裸域与 `www.` 子域都能注入面板与签到记录）。
+
+### 说明
+
+- 本次只做域名适配，解析逻辑（签到接口、`#quick_reply_form`、`#download-area` / `.mp-pan-card` 等）未改动：这些选择器与域名无关，老站结构仍然有效。新站如果换用了不同模板，需要按真实 DOM 再修，届时会另起版本。
+
 ## [1.1.1] - 2026-09-27
 
 ### 修复

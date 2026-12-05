@@ -31,7 +31,7 @@ const THREAD_HTML = `<!doctype html><html><head><title>[FLAC] 测试歌曲 - HiF
 run(async () => {
 
 /* ---------- 1. 帖子页：面板 / 解析 / 折叠 ---------- */
-const t = setup(THREAD_HTML, 'https://www.hifini.net/thread-123.htm');
+const t = setup(THREAD_HTML, 'https://hifini.com.cn/thread-123.htm');
 await new Promise((r) => setTimeout(r, 1500)); // 等 waitFor / threadActions
 const d = t.w.document;
 
@@ -70,7 +70,7 @@ check('回复状态提示', /回复|解锁/.test(d.querySelector('#hf-panel [dat
 /* ---------- 3. 签到（菜单触发，走接口流程） ---------- */
 const signPageHtml = `<html><body><a id="sign">点击签到</a><script>var sign = "abc123def456";</script></body></html>`;
 const s = setup('<html><body><main><div class="container"></div></main></body></html>',
-    'https://www.hifini.net/index.htm',
+    'https://hifini.com.cn/index.htm',
     {
         fetch: (u, init) => {
             if ((init.method || 'GET') === 'POST') return { text: JSON.stringify({ code: 0, message: '签到成功，获得 5 积分' }), url: u };
@@ -84,7 +84,7 @@ const status = s.w.document.querySelector('#hf-panel [data-role="sign"]')?.textC
 check('签到成功提示', /签到成功/.test(status), status);
 const rec = s.gstore['sign_done_v1'];
 const today = (() => { const x = new Date(); return `${x.getFullYear()}-${x.getMonth() + 1}-${x.getDate()}`; })();
-check('今日签到已记录', !!rec && rec['www.hifini.net'] === today, JSON.stringify(rec));
+check('今日签到已记录', !!rec && rec['hifini.com.cn'] === today, JSON.stringify(rec));
 const postCall = s.fetches.find((f) => f.method === 'POST');
 check('POST 携带 sign 参数', !!postCall && String(postCall.body).includes('sign=abc123def456'), postCall && String(postCall.body));
 
@@ -95,7 +95,7 @@ check('同日手动签到仍会请求（手动不跳过）', s.fetches.length > 
 
 /* ---------- 4. 未登录时的签到提示 ---------- */
 const s2 = setup('<html><body><main><div class="container"></div></main></body></html>',
-    'https://www.hifini.net/index.htm',
+    'https://hifini.com.cn/index.htm',
     { fetch: (u) => ({ text: '<html><body>请登录后继续 <a href="/user-login.htm">登录</a></body></html>', url: u }) });
 await s2.menus['立即签到']();
 await new Promise((r) => setTimeout(r, 200));
